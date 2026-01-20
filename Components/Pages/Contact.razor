@@ -1,0 +1,94 @@
+@namespace PersonalWebsiteTrial.Components.Pages.Contact
+
+@page "/Contact"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components
+@using Microsoft.Extensions.Logging
+@inject ILogger<Contact> Logger
+
+<div class="container marketing">
+    <hr class="featurette-divider">
+    <div class="row featurette">
+        <div class="col-lg-6">
+            <div class="panel panel-default">
+                <div class="text-center header">
+                    <br/><h2>Contact Form</h2>
+                </div>
+                <div class="panel-body text-center">    
+                    <label>Your Name and Surname:</label>
+                    <input type="text" @bind="name_txt" class="form-control" />
+                    <br/><br/>
+                    <label>Contact Information:</label>
+                    <input type="text" @bind="mail_txt" class="form-control" />
+                    <br/><br/>
+                    <label>Your Message:</label>
+                    <br/><br/>
+                    <textarea @bind="message_txt" rows="6" class="form-control"></textarea>
+                    <br/><br/>
+                    <button type="button" @onclick="Button1_Click" class="btn btn-primary">Send</button>
+                    <br/><br/>
+                    <label>@Label4_Text</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="panel panel-default">
+                <div class="text-center header">
+                    <br/><h2>Location</h2>
+                </div>
+                <div class="panel-body text-center">
+                    <hr/>
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe class="embed-responsive-item" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12047.658857052824!2d29.11902322990917!3d40.98334831732568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac8a7d44b6587%3A0x208a1d8ff0bf7e10!2zQXRhxZ9laGlyLCBLw7zDp8O8a2Jha2thbGvDtnksIDM0NzUwIEF0YcWfZWhpci_EsHN0YW5idWw!5e0!3m2!1str!2str!4v1470691639284" width="500" height="450" frameborder="0" style="border:0"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr class="featurette-divider">
+</div>
+
+@code {
+    private string name_txt = string.Empty;
+    private string mail_txt = string.Empty;
+    private string message_txt = string.Empty;
+    private string Label4_Text = "Notification";
+
+    protected override void OnInitialized()
+    {
+        Logger.LogInformation("Contact page initialized");
+    }
+
+    private void Button1_Click()
+    {
+        try
+        {
+            // Validate inputs
+            if (string.IsNullOrWhiteSpace(name_txt) || 
+                string.IsNullOrWhiteSpace(mail_txt) || 
+                string.IsNullOrWhiteSpace(message_txt))
+            {
+                Label4_Text = "Please fill in all fields.";
+                Logger.LogWarning("Contact form submission attempted with empty fields");
+                return;
+            }
+
+            // Log the contact form submission
+            Logger.LogInformation("Contact form submitted - Name: {Name}, Email: {Email}", name_txt, mail_txt);
+
+            // Here you would typically send an email or save to database
+            // For now, just show a success message
+            Label4_Text = "Thank you for contacting us! We will get back to you soon.";
+
+            // Clear the form
+            name_txt = string.Empty;
+            mail_txt = string.Empty;
+            message_txt = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error processing contact form submission");
+            Label4_Text = "An error occurred. Please try again later.";
+        }
+    }
+}

@@ -1,0 +1,33 @@
+@namespace PersonalWebsiteTrial.Components.Pages.Publications
+
+@page "/Publications"
+@using Microsoft.AspNetCore.Components
+@using Microsoft.Extensions.Logging
+
+<div class="container marketing">
+    <hr class="featurette-divider">
+    <div class="row">
+        <div class="col-lg-4">
+            <img class="img-circle" src="Images/turbo.png" width="140" height="140">
+            <h2>Development of a Microprocessor-Controlled System for Measuring the Operating Speed and Temperature of Turbos in Locomotives to Enable Turbo and Main 
+            Engine Condition Analysis (Article)</h2>
+            <p><NavLink class="btn btn-default" href="/Turbo" role="button">Click Here&nbsp;&raquo;</NavLink></p>
+        </div>
+        <div class="col-lg-4">
+            <img class="img-circle" src="Images/subliminal.jpeg" width="140" height="140">
+            <h2>Overcoming Our Education Fears Project (Article)</h2>
+            <p><NavLink class="btn btn-default" href="/EducationFearArticle" role="button">Click Here&nbsp;&raquo;</NavLink></p>
+        </div>
+    </div>
+    <hr class="featurette-divider">
+</div>
+
+@code {
+    [Inject]
+    private ILogger<Publications> Logger { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        Logger.LogInformation("Publications page loaded");
+    }
+}

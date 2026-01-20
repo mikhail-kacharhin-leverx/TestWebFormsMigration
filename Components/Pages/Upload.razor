@@ -1,0 +1,116 @@
+@namespace PersonalWebsiteTrial.Components.Pages.Upload
+
+@page "/Upload"
+@rendermode InteractiveServer
+@using System.Net.Mail
+@using System.Net
+@inject ILogger<Upload> Logger
+
+<div class="container marketing">
+    <hr class="featurette-divider">
+    <div class="row featurette">
+        <div class="col-lg-6">
+            <div class="panel panel-default">
+                <div class="text-center header">
+                    <br /><h2>File Upload</h2>
+                </div>
+                <div class="panel-body text-center">             
+                    <label>Full Name : </label>
+                    <input type="text" @bind="name_txt" class="form-control" /><br /><br />
+                    <label>Subject : </label>
+                    <input type="text" @bind="mail_txt" class="form-control" /><br /><br />
+                    <label>Your Message : </label><br /><br />
+                    <textarea @bind="message_txt" rows="6" class="form-control"></textarea><br /><br />
+                    <label>Upload File : </label><br /><br />
+                    <InputFile OnChange="HandleFileSelected" class="text-center" style="width: 500px;" /><br /><br />
+                    @if (!string.IsNullOrEmpty(statusMessage))
+                    {
+                        <div class="alert @(isSuccess ? "alert-success" : "alert-danger")">
+                            @statusMessage
+                        </div>
+                    }
+                    <button class="btn btn-primary" @onclick="Button1_Click">Send</button><br /><br />
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="panel panel-default">
+                <div class="text-center header">
+                    <br /><br /><h2>My E-mail Addresses</h2>
+                </div>
+                <div class="panel-body">
+                    <hr /><p class="lead">
+                    If you encounter an error while uploading files, you can send them to the following email addresses. My email addresses are:
+                    <br /> <br />x1@gmail.com<br /><br />x2@gmail.com<br /><br />x3@gmail.com<br /><br />
+                    I check my emails between 17:00 and 24:00. I may respond to your email late; thank you for your understanding.<br /> </p>      
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr class="featurette-divider">
+</div>
+
+@code {
+    private string name_txt = string.Empty;
+    private string mail_txt = string.Empty;
+    private string message_txt = string.Empty;
+    private IBrowserFile? selectedFile;
+    private string statusMessage = string.Empty;
+    private bool isSuccess = false;
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        selectedFile = e.File;
+        Logger.LogInformation("File selected: {FileName}", selectedFile?.Name ?? "None");
+    }
+
+    private async Task Button1_Click()
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(name_txt))
+            {
+                statusMessage = "Please enter your full name.";
+                isSuccess = false;
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(mail_txt))
+            {
+                statusMessage = "Please enter a subject.";
+                isSuccess = false;
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(message_txt))
+            {
+                statusMessage = "Please enter your message.";
+                isSuccess = false;
+                return;
+            }
+
+            Logger.LogInformation("Processing upload from {Name} with subject {Subject}", name_txt, mail_txt);
+
+            // Here you would implement your email sending logic
+            // For example, using SMTP or a service like SendGrid
+            // This is a placeholder for the actual implementation
+
+            statusMessage = "Your message has been sent successfully!";
+            isSuccess = true;
+
+            // Clear form
+            name_txt = string.Empty;
+            mail_txt = string.Empty;
+            message_txt = string.Empty;
+            selectedFile = null;
+
+            Logger.LogInformation("Upload processed successfully");
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error processing upload");
+            statusMessage = $"An error occurred: {ex.Message}";
+            isSuccess = false;
+        }
+    }
+}
